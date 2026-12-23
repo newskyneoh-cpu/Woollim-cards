@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>울림디앤아이 (Woollim D&amp;I) 디지털 명함</title>
+<meta name="description" content="울림디앤아이(Woollim D&amp;I) 디지털 명함 — 이명진 대표, 오의교 실장">
+<meta property="og:title" content="울림디앤아이 (Woollim D&amp;I) 디지털 명함">
+<meta property="og:description" content="음향 · 영상 · 전원 시스템 설계 및 시공 — 이명진 대표, 오의교 실장 디지털 명함">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04060B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230A0F1A'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%23D2B078' stroke-width='1.8'/%3E%3Cpath d='M11.6 19.4v-6.8M16 22V10M20.4 17.6v-3.6' stroke='%23D2B078' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  :root{
+    --bg:#04060B;
+    --ink:#F5F7FA;
+    --muted:rgba(240,245,252,.64);
+    --line:rgba(255,255,255,.10);
+    --gold:#D2B078; --gold-strong:#F4E5C4; --gold-dim:#8B6F41; --gold-rgb:210,176,120;
+    --blue:#9CBFE0; --blue-strong:#E6F1FB; --blue-dim:#4E7396; --blue-rgb:156,191,224;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    display:flex;justify-content:center;
+    padding:clamp(28px,6vw,64px) clamp(16px,4vw,32px);
+    background-image:
+      radial-gradient(60% 46% at 14% 4%, rgba(var(--gold-rgb),.13), transparent 70%),
+      radial-gradient(55% 50% at 88% 96%, rgba(var(--blue-rgb),.13), transparent 72%),
+      radial-gradient(90% 90% at 50% 46%, #0A0E18 0%, #04060B 72%);
+    background-attachment:fixed;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:920px;margin:0 auto}
+  .brand{display:inline-flex;align-items:center;gap:10px}
+  .brand-mark{
+    width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;
+    background:linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+    color:#F8F9FC;
+  }
+  .brand-mark svg{width:21px;height:21px;display:block}
+  .brand-name{display:block;font-size:13.5px;font-weight:730;letter-spacing:.18em;line-height:1.05;color:#F8F9FC}
+  .brand-sub{display:block;margin-top:3px;font-size:8px;font-weight:580;letter-spacing:.245em;line-height:1;color:rgba(246,249,253,.60)}
+
+  .hero{margin-top:clamp(44px,9vw,88px)}
+  .eyebrow{font-size:11px;font-weight:640;letter-spacing:.26em;color:var(--gold);text-transform:uppercase}
+  h1{
+    margin:14px 0 0;font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo",serif;
+    font-weight:700;font-size:clamp(28px,5.2vw,42px);letter-spacing:-.01em;line-height:1.22;
+    background:linear-gradient(160deg,#FFFFFF 0%, #E9EDF4 46%, #B9C4D3 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+
+  .cards{
+    margin-top:clamp(28px,5vw,44px);
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,22px);
+  }
+  @media (max-width:680px){ .cards{grid-template-columns:1fr} }
+
+  .card{
+    position:relative;isolation:isolate;overflow:hidden;
+    border-radius:26px;padding:26px 24px 22px;
+    background:
+      radial-gradient(120% 80% at 88% 0%, rgba(var(--a-rgb),.22), transparent 58%),
+      linear-gradient(170deg, #101728 0%, #0A0F1B 52%, #070B13 100%);
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:0 30px 60px -34px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.07);
+    transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    --a:var(--gold); --a-strong:var(--gold-strong); --a-dim:var(--gold-dim); --a-rgb:var(--gold-rgb);
+  }
+  .card.blue{ --a:var(--blue); --a-strong:var(--blue-strong); --a-dim:var(--blue-dim); --a-rgb:var(--blue-rgb); }
+  .card::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg, rgba(var(--a-rgb),.10) 0%, transparent 30%, rgba(4,6,11,.36) 100%);
+  }
+  .card:hover,.card:focus-within{
+    transform:translateY(-3px);
+    border-color:rgba(var(--a-rgb),.46);
+    box-shadow:0 36px 70px -30px rgba(0,0,0,.95), 0 0 34px -14px rgba(var(--a-rgb),.55), inset 0 1px 0 rgba(255,255,255,.10);
+  }
+
+  .stretch{position:absolute;inset:0;z-index:1;border-radius:inherit}
+  .stretch:focus-visible{outline:2px solid var(--a-strong);outline-offset:-2px}
+
+  .card-head{position:relative;z-index:0;display:flex;align-items:center;gap:14px}
+  .avatar{
+    flex:none;width:64px;height:64px;border-radius:20px;padding:2px;position:relative;
+    background:conic-gradient(from 215deg at 50% 50%, var(--a-strong), rgba(var(--a-rgb),.35) 22%, rgba(255,255,255,.12) 42%, rgba(var(--a-rgb),.68) 62%, var(--a-dim) 80%, var(--a-strong));
+    box-shadow:0 16px 28px -14px rgba(0,0,0,.9), 0 0 22px -6px rgba(var(--a-rgb),.42);
+  }
+  .avatar-inner{
+    width:100%;height:100%;border-radius:18px;display:grid;place-items:center;
+    background:radial-gradient(120% 120% at 28% 16%, rgba(var(--a-rgb),.30), transparent 58%), linear-gradient(155deg,#19253A 0%,#0B111D 70%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);
+  }
+  .avatar-inner span{
+    font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+    font-weight:700;font-size:27px;line-height:1;letter-spacing:.02em;padding-bottom:2px;
+    background:linear-gradient(160deg,#FFFFFF 0%, var(--a-strong) 36%, var(--a) 80%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 10px rgba(0,0,0,.42));
+  }
+  .who{min-width:0}
+  .name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .name{margin:0;font-size:22px;font-weight:770;letter-spacing:-.015em;line-height:1.15;color:#FFFFFF}
+  .role{
+    font-size:10.5px;font-weight:660;letter-spacing:.06em;line-height:1;padding:5px 9px 4px;border-radius:999px;
+    color:var(--a-strong);background:linear-gradient(180deg, rgba(var(--a-rgb),.24), rgba(var(--a-rgb),.10));
+    border:1px solid rgba(var(--a-rgb),.44);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .name-en{margin-top:5px;font-size:10px;font-weight:560;letter-spacing:.11em;text-transform:uppercase;color:rgba(240,245,252,.50)}
+
+  .rows{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+  .row{
+    display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:520;letter-spacing:-.01em;
+    color:rgba(240,245,252,.84);min-width:0;
+  }
+  .row svg{width:14px;height:14px;flex:none;color:var(--a-strong);opacity:.9}
+  .row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row.tel span{letter-spacing:.02em;font-variant-numeric:tabular-nums}
+
+  .card-foot{
+    margin-top:22px;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    position:relative;z-index:0;
+  }
+  .open{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:660;letter-spacing:.01em;
+    color:var(--a-strong);
+  }
+  .open svg{width:14px;height:14px;transition:transform .2s ease}
+  .card:hover .open svg{transform:translateX(3px)}
+  .vcf{
+    position:relative;z-index:2;display:inline-flex;align-items:center;gap:5px;
+    height:30px;padding:0 11px;border-radius:999px;font-size:10.5px;font-weight:580;letter-spacing:.01em;
+    color:rgba(240,245,252,.80);background:rgba(10,15,25,.55);border:1px solid rgba(255,255,255,.13);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    transition:border-color .2s, background .2s, color .2s;
+  }
+  .vcf svg{width:12px;height:12px;color:var(--a-strong)}
+  .vcf:hover{border-color:rgba(var(--a-rgb),.46);background:rgba(14,21,34,.78);color:#fff}
+  .vcf:focus-visible{outline:2px solid var(--a-strong);outline-offset:2px}
+
+  footer{
+    margin-top:clamp(36px,6vw,56px);padding-top:20px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+    font-size:11.5px;color:var(--muted);letter-spacing:.01em;
+  }
+  footer a{color:rgba(240,245,252,.82);border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:1px;transition:color .2s,border-color .2s}
+  footer a:hover{color:#fff;border-color:rgba(255,255,255,.5)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://woollimdni.co.kr" target="_blank" rel="noopener" aria-label="울림디앤아이 홈페이지 열기">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9.2" opacity=".6"/>
+          <path d="M8.4 14.8V9.2M12 17V7M15.6 13.6v-3.2"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">WOOLLIM D&amp;I</span>
+        <span class="brand-sub">DESIGN &amp; INSTALL</span>
+      </span>
+    </a>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Digital Business Card</div>
+    <h1>울림디앤아이 디지털 명함</h1>
+    <p>음향 · 영상 · 전원 시스템 설계 및 시공 — 아래에서 명함을 선택해 주세요.</p>
+  </section>
+
+  <main class="cards">
+    <!-- 이명진 대표 -->
+    <article class="card gold">
+      <a class="stretch" href="lee/" aria-label="이명진 대표 디지털 명함 열기"></a>
+      <div class="card-head">
+        <div class="avatar" aria-hidden="true"><div class="avatar-inner"><span>이</span></div></div>
+        <div class="who">
+          <div class="name-row">
+            <h2 class="name">이명진</h2>
+            <span class="role">대표</span>
+          </div>
+          <div class="name-en">CEO · Woollim D&amp;I</div>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="row tel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          <span>010-7227-9133</span>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 7 8.2 6 8.2-6"/></svg>
+          <span>info@woollimdni.co.kr</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <span class="open">명함 열기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <a class="vcf" href="lee/leemyeongjin.vcf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+          연락처 .vcf
+        </a>
+      </div>
+    </article>
+
+    <!-- 오의교 실장 -->
+    <article class="card blue">
+      <a class="stretch" href="oh/" aria-label="오의교 실장 디지털 명함 열기"></a>
+      <div class="card-head">
+        <div class="avatar" aria-hidden="true"><div class="avatar-inner"><span>오</span></div></div>
+        <div class="who">
+          <div class="name-row">
+            <h2 class="name">오의교</h2>
+            <span class="role">실장</span>
+          </div>
+          <div class="name-en">Paul Oh · Woollim D&amp;I</div>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="row tel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          <span>010-3257-0692</span>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 7 8.2 6 8.2-6"/></svg>
+          <span>skyneoh@woollimdni.co.kr</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <span class="open">명함 열기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <a class="vcf" href="oh/oh_euigyo.vcf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+          연락처 .vcf
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>© 2026 Woollim D&amp;I · Design &amp; Install</span>
+    <span>서울 구로구 부광로 88 SK V1 센터 A동 1012호 · <a href="https://woollimdni.co.kr" target="_blank" rel="noopener">woollimdni.co.kr</a></span>
+  </footer>
+</div>
+</body>
+</html>
