@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>울림디앤아이 (Woollim D&amp;I) 디지털 명함</title>
-<meta name="description" content="울림디앤아이(Woollim D&amp;I) 디지털 명함 — 이명진 대표, 오의교 실장">
+<meta name="description" content="울림디앤아이(Woollim D&amp;I) 디지털 명함 — 이명진 대표, 오의교 실장, 도명준 사원">
 <meta property="og:title" content="울림디앤아이 (Woollim D&amp;I) 디지털 명함">
-<meta property="og:description" content="음향 · 영상 · 전원 시스템 설계 및 시공 — 이명진 대표, 오의교 실장 디지털 명함">
+<meta property="og:description" content="음향 · 영상 · 전원 시스템 설계 및 시공 — 이명진 대표, 오의교 실장, 도명준 사원 디지털 명함">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04060B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230A0F1A'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%23D2B078' stroke-width='1.8'/%3E%3Cpath d='M11.6 19.4v-6.8M16 22V10M20.4 17.6v-3.6' stroke='%23D2B078' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -23,6 +23,7 @@
     --line:rgba(255,255,255,.10);
     --gold:#D2B078; --gold-strong:#F4E5C4; --gold-dim:#8B6F41; --gold-rgb:210,176,120;
     --blue:#9CBFE0; --blue-strong:#E6F1FB; --blue-dim:#4E7396; --blue-rgb:156,191,224;
+    --teal:#2A9D8F; --teal-strong:#B8EFE6; --teal-dim:#1B6B62; --teal-rgb:42,157,143;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -35,6 +36,7 @@
     background-image:
       radial-gradient(60% 46% at 14% 4%, rgba(var(--gold-rgb),.13), transparent 70%),
       radial-gradient(55% 50% at 88% 96%, rgba(var(--blue-rgb),.13), transparent 72%),
+      radial-gradient(46% 44% at 86% 4%, rgba(var(--teal-rgb),.12), transparent 70%),
       radial-gradient(90% 90% at 50% 46%, #0A0E18 0%, #04060B 72%);
     background-attachment:fixed;
   }
@@ -63,8 +65,9 @@
 
   .cards{
     margin-top:clamp(28px,5vw,44px);
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,22px);
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,20px);
   }
+  @media (max-width:900px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:680px){ .cards{grid-template-columns:1fr} }
 
   .card{
@@ -79,6 +82,7 @@
     --a:var(--gold); --a-strong:var(--gold-strong); --a-dim:var(--gold-dim); --a-rgb:var(--gold-rgb);
   }
   .card.blue{ --a:var(--blue); --a-strong:var(--blue-strong); --a-dim:var(--blue-dim); --a-rgb:var(--blue-rgb); }
+  .card.teal{ --a:var(--teal); --a-strong:var(--teal-strong); --a-dim:var(--teal-dim); --a-rgb:var(--teal-rgb); }
   .card::before{
     content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
     background:linear-gradient(180deg, rgba(var(--a-rgb),.10) 0%, transparent 30%, rgba(4,6,11,.36) 100%);
@@ -246,6 +250,40 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </span>
         <a class="vcf" href="oh/oh_euigyo.vcf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+          연락처 .vcf
+        </a>
+      </div>
+    </article>
+
+    <!-- 도명준 사원 -->
+    <article class="card teal">
+      <a class="stretch" href="do/" aria-label="도명준 사원 디지털 명함 열기"></a>
+      <div class="card-head">
+        <div class="avatar" aria-hidden="true"><div class="avatar-inner"><span>도</span></div></div>
+        <div class="who">
+          <div class="name-row">
+            <h2 class="name">도명준</h2>
+            <span class="role">사원</span>
+          </div>
+          <div class="name-en">Staff · Woollim D&amp;I</div>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="row tel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          <span>010-5459-1087</span>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 7 8.2 6 8.2-6"/></svg>
+          <span>wns9321087@gmail.com</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <span class="open">명함 열기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <a class="vcf" href="do/do_myeongjun.vcf" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
           연락처 .vcf
         </a>

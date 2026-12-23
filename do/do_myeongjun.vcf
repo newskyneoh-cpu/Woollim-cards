@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:도명준;;;;
+FN;CHARSET=UTF-8:도명준
+ORG;CHARSET=UTF-8:울림디앤아이(Woollim D&I)
+TITLE;CHARSET=UTF-8:사원
+TEL;TYPE=CELL,VOICE:010-5459-1087
+TEL;TYPE=WORK,VOICE:02-2612-2234
+EMAIL;TYPE=WORK,INTERNET:wns9321087@gmail.com
+URL:https://card.woollimdni.co.kr/do/
+URL;TYPE=PORTFOLIO:https://woollimdni.co.kr/portfolio
+ADR;TYPE=WORK;CHARSET=UTF-8:;;서울 구로구 부광로 88 SK V1 센터 A동 1012호;서울;구로구;;대한민국
+NOTE;CHARSET=UTF-8:음향 · 영상 · 전원 시스템 설계 및 시공 | Woollim D&I (Design & Install)
+END:VCARD
