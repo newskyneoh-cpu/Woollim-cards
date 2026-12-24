@@ -168,6 +168,25 @@
     border:3px solid #0A0F1A;box-shadow:0 6px 16px rgba(0,0,0,.55);
   }
   .badge svg{width:14px;height:14px;display:block}
+  /* 프로필 사진 → QR 코드 모달 트리거 */
+  .avatar-frame{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .avatar{transition:transform .18s ease, box-shadow .22s ease}
+  .avatar-frame:hover .avatar{transform:translateY(-1px);box-shadow:0 24px 42px -18px rgba(0,0,0,.9), 0 0 36px -4px rgba(var(--accent-rgb),.55)}
+  .avatar-frame:active .avatar{transform:scale(.97)}
+  .avatar-frame:focus-visible{outline:2px solid var(--accent-strong);outline-offset:7px;border-radius:38%}
+  .qr-hint{
+    position:absolute;left:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;z-index:4;
+    display:grid;place-items:center;pointer-events:none;
+    font-size:8px;font-weight:800;letter-spacing:.02em;line-height:1;color:var(--accent-strong);
+    background:rgba(10,15,25,.86);
+    border:1.5px solid rgba(var(--accent-rgb),.62);
+    box-shadow:0 5px 12px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    transition:background .2s,border-color .2s,color .2s;
+  }
+  .avatar-frame:hover .qr-hint,.avatar-frame:focus-visible .qr-hint{
+    background:linear-gradient(150deg,var(--accent-strong),var(--accent));color:#0A0F1A;border-color:transparent;
+  }
 
   .name-row{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:9px}
   .name{margin:0;font-size:27px;font-weight:770;letter-spacing:-.015em;line-height:1.15;color:#FFFFFF;text-shadow:0 2px 18px rgba(0,0,0,.55)}
@@ -307,6 +326,41 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
+  /* ───────── QR 모달 (프로필 사진 클릭) ───────── */
+  .qr-layer{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px 20px}
+  .qr-layer[hidden]{display:none}
+  .qr-backdrop{position:absolute;inset:0;background:rgba(4,7,13,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fadeIn .22s ease}
+  .qr-modal{
+    position:relative;width:100%;max-width:318px;border-radius:28px;padding:18px;
+    background:linear-gradient(180deg,#162033 0%,#0B111D 100%);
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:0 30px 70px -12px rgba(0,0,0,.85), 0 0 46px -18px rgba(var(--accent-rgb),.55), inset 0 1px 0 rgba(255,255,255,.08);
+    animation:qrPop .26s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes qrPop{from{transform:translateY(10px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+  .qr-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 0}
+  .qr-modal-title{margin:0;font-size:17px;font-weight:740;letter-spacing:-.01em;line-height:1.25;color:#fff}
+  .qr-modal-org{margin-top:4px;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:-.005em}
+  .qr-modal-close{
+    flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:rgba(255,255,255,.82);
+    transition:background .18s,border-color .18s,transform .15s;
+  }
+  .qr-modal-close:hover{background:rgba(var(--accent-rgb),.20);border-color:rgba(var(--accent-rgb),.45)}
+  .qr-modal-close:active{transform:scale(.93)}
+  .qr-modal-close svg{width:14px;height:14px;display:block}
+  .qr-card{
+    margin-top:14px;padding:12px;border-radius:20px;background:#FFFFFF;
+    box-shadow:0 16px 34px -16px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.5);
+  }
+  .qr-card img{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:8px}
+  .qr-short{
+    margin-top:12px;text-align:center;font-size:11px;font-weight:560;letter-spacing:.02em;color:rgba(240,245,252,.62);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .qr-modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+  .qr-modal-btns .btn{height:44px}
+
   @media (max-width:340px){
     .profile{padding-left:14px;padding-right:14px}
     .name{font-size:24px}
@@ -379,7 +433,7 @@
 
       <!-- 프로필 -->
       <section class="profile">
-        <div class="avatar-frame">
+        <div class="avatar-frame" id="avatarQR" role="button" tabindex="0" aria-label="QR 코드 보기" aria-haspopup="dialog" aria-controls="qrLayer">
           <div class="avatar">
             <div class="avatar-inner">
               <span class="monogram" aria-hidden="true">오</span>
@@ -392,6 +446,7 @@
               <path d="M4.2 11.4V8.4M9 14V4.6M13.8 12.4V6.2"/>
             </svg>
           </span>
+          <span class="qr-hint" aria-hidden="true">QR</span>
         </div>
 
         <div class="name-row">
@@ -563,6 +618,33 @@
       </section>
     </div>
 
+    <!-- 프로필 사진 QR 모달 -->
+    <div class="qr-layer" id="qrLayer" hidden>
+      <div class="qr-backdrop" data-qr-close></div>
+      <section class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+        <div class="qr-modal-head">
+          <div>
+            <h2 class="qr-modal-title" id="qrModalTitle">오의교 실장</h2>
+            <div class="qr-modal-org">울림디앤아이 (Woollim D&amp;I)</div>
+          </div>
+          <button class="qr-modal-close" type="button" data-qr-close aria-label="QR 코드 닫기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="qr-card">
+          <img src="../assets/qr-oh.png" alt="오의교 실장 명함 QR 코드" width="600" height="600">
+        </div>
+        <div class="qr-short">card.woollimdni.co.kr/oh/</div>
+        <div class="qr-modal-btns">
+          <button class="btn btn-primary" id="qrCopyBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.4"/><path d="M4.5 15.5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg>
+            <span id="qrCopyLabel">링크 복사</span>
+          </button>
+          <button class="btn btn-ghost" type="button" data-qr-close>닫기</button>
+        </div>
+      </section>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   </main>
@@ -709,6 +791,64 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     } else {
       copyLink();
+    }
+  });
+
+  /* ───────── 프로필 사진 → QR 모달 ───────── */
+  var qrLayer = document.getElementById('qrLayer');
+  var qrTrigger = document.getElementById('avatarQR');
+  var qrCopyBtn = document.getElementById('qrCopyBtn');
+  var qrCopyLabel = document.getElementById('qrCopyLabel');
+  var qrLastFocus = null;
+  var qrCopyTimer = null;
+
+  function openQR() {
+    if (!qrLayer.hidden) return;
+    qrLastFocus = document.activeElement;
+    qrLayer.hidden = false;
+    screenEl.style.overflowY = 'hidden';
+    var c = qrLayer.querySelector('.qr-modal-close');
+    if (c) c.focus({ preventScroll: true });
+  }
+  function closeQR() {
+    if (qrLayer.hidden) return;
+    qrLayer.hidden = true;
+    screenEl.style.overflowY = '';
+    qrCopyLabel.textContent = '링크 복사';
+    clearTimeout(qrCopyTimer);
+    if (qrLastFocus && qrLastFocus.focus) qrLastFocus.focus({ preventScroll: true });
+  }
+  qrTrigger.addEventListener('click', openQR);
+  qrTrigger.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      openQR();
+    }
+  });
+  Array.prototype.forEach.call(qrLayer.querySelectorAll('[data-qr-close]'), function (el) {
+    el.addEventListener('click', closeQR);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !qrLayer.hidden) closeQR();
+  });
+  qrCopyBtn.addEventListener('click', function () {
+    var url = getShareUrl() || location.href;
+    function copied() {
+      qrCopyLabel.textContent = '복사됨!';
+      clearTimeout(qrCopyTimer);
+      qrCopyTimer = setTimeout(function () { qrCopyLabel.textContent = '링크 복사'; }, 1800);
+    }
+    function failed() {
+      toast('주소를 복사하지 못했습니다 — 길게 눌러 복사해 주세요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(copied, function () {
+        if (fallbackCopy(url)) copied(); else failed();
+      });
+    } else if (fallbackCopy(url)) {
+      copied();
+    } else {
+      failed();
     }
   });
 
